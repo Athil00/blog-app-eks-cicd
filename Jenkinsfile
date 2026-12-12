@@ -67,10 +67,10 @@ pipeline {
         stage('Trivy Security Scan') {
             steps {
                 sh '''
-                    trivy image --severity HIGH,CRITICAL --exit-code 0 \
+                    trivy image --severity HIGH,CRITICAL --exit-code 1 \
                       ${NEXUS_REGISTRY}/blogapp-backend:${IMAGE_TAG}
 
-                    trivy image --severity HIGH,CRITICAL --exit-code 0 \
+                    trivy image --severity HIGH,CRITICAL --exit-code 1 \
                       ${NEXUS_REGISTRY}/blogapp-frontend:${IMAGE_TAG}
                 '''
             }
