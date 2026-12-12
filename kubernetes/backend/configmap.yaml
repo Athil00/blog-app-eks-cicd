@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: backend-config
+  namespace: blog-app
+data:
+  CORS_ORIGIN: "http://13.235.215.4:30080,http://52.66.242.228:30080"
+  DB_HOST: "mysql-service"
+  DB_NAME: "blogdb"
+  DB_PORT: "3306"
+  DB_USER: "bloguser"
+  PORT: "5000"

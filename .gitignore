@@ -1,0 +1,33 @@
+# Environment secrets
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Preserve example environment files
+!.env.example
+!**/.env.example
+
+# Node.js dependencies
+node_modules/
+**/node_modules/
+
+# Build outputs
+dist/
+**/dist/
+coverage/
+**/coverage/
+
+# SonarQube
+.scannerwork/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Operating system
+.DS_Store
+
+# Temporary security scan reports
+npm-test-trivy.json
+tarfix-trivy.json

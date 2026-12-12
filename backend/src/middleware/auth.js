@@ -13,7 +13,7 @@ function authenticate(req, res, next) {
   try {
     req.user = jwt.verify(token, JWT_SECRET);
     next();
-  } catch (err) {
+  } catch {
     return res.status(401).json({ error: 'Invalid or expired token' });
   }
 }
@@ -24,7 +24,7 @@ function optionalAuth(req, _res, next) {
   if (token) {
     try {
       req.user = jwt.verify(token, JWT_SECRET);
-    } catch (_err) {
+    } catch {
       // ignore invalid token for optional routes
     }
   }
