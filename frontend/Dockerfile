@@ -8,7 +8,14 @@ RUN npm ci
 COPY . .
 RUN npm run build
 
-FROM nginxinc/nginx-unprivileged:1.27-alpine
+FROM nginx/nginx-unprivileged:stable-alpine3.24
+
+# Upgrade vulnerable BusyBox packages
+USER root
+RUN apk upgrade --no-cache busybox busybox-binsh ssl_client
+
+# Return to the non-root Nginx user
+USER 101
 
 COPY --from=build /app/dist /usr/share/nginx/html
 COPY default.conf.template /etc/nginx/templates/default.conf.template
